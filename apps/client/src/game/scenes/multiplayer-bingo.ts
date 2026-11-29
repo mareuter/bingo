@@ -9,13 +9,14 @@ import type BingoCard from '@repo/core/src/bingo-card'
 import SceneInfo from '../scene-info'
 import { GAMETYPES } from '@repo/core/src/game-types'
 import { GAME_KEYS, REGISTRY_KEYS } from '../common'
-import { GAME_TYPE_FONT, SCORE_PANEL_FONT } from '../font-configs'
+import { GAME_TYPE_FONT } from '../font-configs'
 
 import BingoBall from '@repo/core/src/bingo-ball'
 import BingoCardSchema from '@repo/server/src/rooms/schema/BingoCardSchema'
 import PlayerSchema from '@repo/server/src/rooms/schema/PlayerSchema'
 import { BingoRoomState } from '@repo/server/src/rooms/schema/BingoRoomState'
 import SchemaCardHolder from '../game-objects/schema-card-holder'
+import Scoreboard from '../game-objects/scoreboard'
 
 class MultiplayerBingo extends Scene {
   #sceneInfo: SceneInfo
@@ -23,6 +24,7 @@ class MultiplayerBingo extends Scene {
   toolbar: MultiplayerToolbar
   messagePanel: MessagePanel
   cardHolder: SchemaCardHolder
+  scoreboard: Scoreboard
   gameType: GameObjects.Text
   cards: BingoCardSchema[]
   announceTone: Sound.NoAudioSound | Sound.HTML5AudioSound | Sound.WebAudioSound
@@ -46,9 +48,10 @@ class MultiplayerBingo extends Scene {
     this.toolbar = new MultiplayerToolbar(this, this.#sceneInfo.centerWidth, 35)
     this.statusPanel = new StatusPanel(this, this.#sceneInfo.centerWidth, 190)
     this.messagePanel = new MessagePanel(this, this.#sceneInfo.centerWidth, 335)
+    this.scoreboard = new Scoreboard(this, 10, 745)
     this.gameType = this.add
       .text(
-        this.#sceneInfo.centerWidth,
+        this.#sceneInfo.fifthRight,
         750,
         this.registry.get(REGISTRY_KEYS.GAMETYPE),
         GAME_TYPE_FONT.toPhaserFontConfig(),
@@ -133,6 +136,10 @@ class MultiplayerBingo extends Scene {
 
     callbacks.listen('scores', (currentScores, previousScores) => {
       console.log(`S: ${previousScores}, ${currentScores}`)
+      if (currentScores != undefined) {
+        console.log(`SS: ${currentScores}`)
+        this.scoreboard.update(currentScores)
+      }
     })
 
     callbacks.listen('gameType', (currentGameType, _) => {

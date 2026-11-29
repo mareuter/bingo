@@ -17,14 +17,20 @@ class PlayerSchema extends Schema {
   // Is player a computer
   @type('boolean') isCpu = false
 
+  score: number = 0
+
   needsDisconnection: boolean = false
 
   name(): string {
     if (this.isCpu) {
-      return `Cpu ${this.seat + 1}`
+      return `Cpu${this.seat + 1}`
     } else {
-      return `Player ${this.seat + 1}`
+      return `Player${this.seat + 1}`
     }
+  }
+
+  incrementScore() {
+    ++this.score
   }
 }
 
