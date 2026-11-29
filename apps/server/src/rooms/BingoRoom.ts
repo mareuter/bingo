@@ -50,6 +50,9 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
         client.leave(4011, 'WOLFCRIER')
       }
     },
+    setGameType: (_client: Client, message: string) => {
+      this.state.gameType = message
+    },
   }
 
   private createCpuPlayer(seat: number) {

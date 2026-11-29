@@ -4,10 +4,8 @@ import { client } from '../colyseus'
 
 import MessagePanel from '../game-objects/message-panel'
 import StatusPanel from '../game-objects/status-panel'
-import CardHolder from '../game-objects/card-holder'
 import MultiplayerToolbar from '../game-objects/multiplayer-toolbar'
 import type BingoCard from '@repo/core/src/bingo-card'
-import type Player from '@repo/core/src/player'
 import SceneInfo from '../scene-info'
 import { GAMETYPES } from '@repo/core/src/game-types'
 import { GAME_KEYS, REGISTRY_KEYS } from '../common'
@@ -17,13 +15,14 @@ import BingoBall from '@repo/core/src/bingo-ball'
 import BingoCardSchema from '@repo/server/src/rooms/schema/BingoCardSchema'
 import PlayerSchema from '@repo/server/src/rooms/schema/PlayerSchema'
 import { BingoRoomState } from '@repo/server/src/rooms/schema/BingoRoomState'
+import SchemaCardHolder from '../game-objects/schema-card-holder'
 
 class MultiplayerBingo extends Scene {
   #sceneInfo: SceneInfo
   statusPanel: StatusPanel
   toolbar: MultiplayerToolbar
   messagePanel: MessagePanel
-  cardHolder: CardHolder
+  cardHolder: SchemaCardHolder
   gameType: GameObjects.Text
   cards: BingoCardSchema[] = []
   announceTone: Sound.NoAudioSound | Sound.HTML5AudioSound | Sound.WebAudioSound
@@ -57,14 +56,27 @@ class MultiplayerBingo extends Scene {
       .setOrigin(0.5)
 
     this.events.on('startNewGame', this.startNewGame, this)
-    this.events.on('haveWinningCard', this.haveWinningCard, this)
+    this.events.on('haveMpWinningCard', this.haveWinningCard, this)
     this.events.on('joinRoom', this.joinRoom, this)
     this.events.on('leaveRoom', this.leaveRoom, this)
+
+    this.registry.events.on(
+      'changedata',
+      (_parent: object, key: string, _value: number) => {
+        if (key === REGISTRY_KEYS.GAMETYPE) {
+          this.room.send('setGameType', this.registry.get(REGISTRY_KEYS.GAMETYPE))
+        } else {
+          this.room.send('getCards', this.registry.get(REGISTRY_KEYS.NUMCARDS))
+        }
+      },
+      this,
+    )
   }
 
   endGameAndReset() {
     this.statusPanel.gameOver()
     this.statusPanel.resetDisplay()
+    this.cardHolder.destroy()
     this.events.emit('endGame')
   }
 
@@ -93,6 +105,7 @@ class MultiplayerBingo extends Scene {
       callbacks.listen(player, 'cards' as never, (currentCards, _) => {
         if (currentCards !== undefined) {
           console.log('In cards')
+          this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, currentCards)
         }
       })
     })
@@ -121,6 +134,10 @@ class MultiplayerBingo extends Scene {
     callbacks.listen('scores', (currentScores, previousScores) => {
       console.log(`S: ${previousScores}, ${currentScores}`)
     })
+
+    callbacks.listen('gameType', (currentGameType, _) => {
+      this.gameType.text = currentGameType
+    })
     console.log(`H: ${this.room.name}`)
   }
 
@@ -133,7 +150,7 @@ class MultiplayerBingo extends Scene {
     this.room.send('ready')
   }
 
-  async haveWinningCard(_player: Player, card: BingoCard) {
+  async haveWinningCard(card: BingoCard) {
     this.room.send('haveWinningCard', card.getSignature())
   }
 }
