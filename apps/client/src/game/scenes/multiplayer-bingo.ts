@@ -24,7 +24,7 @@ class MultiplayerBingo extends Scene {
   messagePanel: MessagePanel
   cardHolder: SchemaCardHolder
   gameType: GameObjects.Text
-  cards: BingoCardSchema[] = []
+  cards: BingoCardSchema[]
   announceTone: Sound.NoAudioSound | Sound.HTML5AudioSound | Sound.WebAudioSound
   room: Room
 
@@ -104,8 +104,8 @@ class MultiplayerBingo extends Scene {
       // Listen for changes on nested properties
       callbacks.listen(player, 'cards' as never, (currentCards, _) => {
         if (currentCards !== undefined) {
-          console.log('In cards')
-          this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, currentCards)
+          console.log(`In cards: ${currentCards}`)
+          this.cards = currentCards
         }
       })
     })
@@ -143,10 +143,12 @@ class MultiplayerBingo extends Scene {
 
   async leaveRoom() {
     await this.room.leave(true)
+    this.cardHolder.destroy()
   }
 
   async startNewGame() {
     this.statusPanel.clear()
+    this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
     this.room.send('ready')
   }
 

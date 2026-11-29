@@ -22,7 +22,7 @@ describe('testing your Colyseus app', () => {
     const room = await colyseus.createRoom<BingoRoomState>('bingo_room', {})
 
     // `client1` is the client-side `Room` instance reference (same as JavaScript SDK)
-    const client1 = await colyseus.connectTo(room, { numberOfCards: 1, gameType: 'CLASSIC' })
+    const client1 = await colyseus.connectTo(room, { numberOfCards: 1, gameType: 'Classic' })
     const client1State = new Promise((res) => client1.onStateChange(res))
 
     // // make your assertions
@@ -36,8 +36,8 @@ describe('testing your Colyseus app', () => {
     expect(stateJSON.gameHasStarted).toBeFalsy()
     expect(stateJSON.gameOver).toBeFalsy()
     expect(stateJSON.numPlayers).toBe(4)
-    expect(stateJSON.gameType).toBe('CLASSIC')
-    expect(state.currentBingoBall).toBe('-2')
+    expect(stateJSON.gameType).toBe('Classic')
+    expect(state.currentBingoBall).toBe(-2)
     const player = state.players.get('0')
     expect(player?.sessionId).toBe(client1.sessionId)
     expect(player?.isCpu).toBeFalsy()
@@ -94,8 +94,8 @@ describe('testing your Colyseus app', () => {
     expect(client1.state.gameHasStarted).toBeTruthy()
     expect(client2.state.gameHasStarted).toBeTruthy()
 
-    expect(client1.state.currentBingoBall).toBe('-2')
-    expect(client2.state.currentBingoBall).toBe('-2')
+    expect(client1.state.currentBingoBall).toBe(-2)
+    expect(client2.state.currentBingoBall).toBe(-2)
   })
 
   test('Run game', async () => {
@@ -112,13 +112,13 @@ describe('testing your Colyseus app', () => {
     await room.waitForNextPatch()
     client1.send('ready', true)
     await room.waitForNextPatch()
-    expect(client2.state.currentBingoBall).toBe('-2')
+    expect(client2.state.currentBingoBall).toBe(-2)
     await room.waitForNextPatch()
-    expect(client2.state.currentBingoBall).toBe('47')
+    expect(client2.state.currentBingoBall).toBe(47)
     await room.waitForNextPatch()
-    expect(client2.state.currentBingoBall).toBe('1')
+    expect(client2.state.currentBingoBall).toBe(1)
     await room.waitForNextPatch()
-    expect(client2.state.currentBingoBall).toBe('-2')
+    expect(client2.state.currentBingoBall).toBe(-2)
     // await room.waitForNextPatch()
     // expect(client1.state.gameOver).toBeTruthy()
     // await room.waitForNextPatch()

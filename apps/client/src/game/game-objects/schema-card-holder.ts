@@ -11,6 +11,7 @@ class SchemaCardHolder {
   constructor(scene: Scene, x: number, schema: BingoCardSchema[]) {
     this.scene = scene
     const numCards = schema.length
+    this.bingoCards = []
     schema.forEach((bcs: BingoCardSchema) => {
       const bc = new BingoCard(bcs.values)
       bc.setSignature(bcs.signature)

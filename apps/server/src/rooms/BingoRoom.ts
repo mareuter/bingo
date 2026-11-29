@@ -87,7 +87,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     console.log('PA')
   }
 
-  onJoin(client: Client, { numberOfCards = 1, gameType = 'CLASSIC' }: GameOptions) {
+  onJoin(client: Client, { numberOfCards = 1, gameType = 'Classid' }: GameOptions) {
     /**
      * Called when a client joins the room.
      */
@@ -214,6 +214,14 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     c.view?.add(player)
   }
 
+  private resetWolfCries() {
+    this.state.players.forEach((p: PlayerSchema) => {
+      if (!p.isCpu) {
+        p.wolfCries = 0
+      }
+    })
+  }
+
   private setPlayerCards(p: PlayerSchema, n: number) {
     this.bingoCards.set(p.sessionId, [])
     p.cards.clear()
@@ -273,6 +281,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     console.log('II')
     this.ballCallDelay.clear()
     this.gameLeader!.reset(true)
+    this.resetWolfCries()
     this.state.gameHasStarted = false
     this.state.gameOver = false
     console.log('III')
