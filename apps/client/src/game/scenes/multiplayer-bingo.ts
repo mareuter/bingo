@@ -87,6 +87,7 @@ class MultiplayerBingo extends Scene {
     this.statusPanel.gameOver()
     this.statusPanel.resetDisplay()
     this.cardHolder!.clear()
+    this.cardHolder!.deactivate()
     this.events.emit('endGame')
   }
 
@@ -180,6 +181,7 @@ class MultiplayerBingo extends Scene {
     if (this.cardHolder === undefined) {
       this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
     }
+    this.cardHolder.activate()
     this.room.send('ready')
   }
 

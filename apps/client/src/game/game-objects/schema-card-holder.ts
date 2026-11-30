@@ -40,8 +40,19 @@ class SchemaCardHolder {
     for (let i = 0; i < spots.length; i++) {
       this.cardPanels.push(new CardPanel(scene, spots.at(i)!, 390, this.bingoCards.at(i)!))
     }
+    this.setEvent()
+  }
 
+  private setEvent() {
     this.scene.events.on('handleWinningCard', this.handleWinningCard, this)
+  }
+
+  activate() {
+    this.setEvent()
+  }
+
+  deactivate() {
+    this.scene.events.off('handleWinningCard')
   }
 
   handleWinningCard(card: BingoCard) {
