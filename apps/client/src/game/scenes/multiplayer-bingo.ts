@@ -23,7 +23,7 @@ class MultiplayerBingo extends Scene {
   statusPanel: StatusPanel
   toolbar: MultiplayerToolbar
   messagePanel: MessagePanel
-  cardHolder: SchemaCardHolder
+  cardHolder: SchemaCardHolder | undefined
   scoreboard: Scoreboard
   gameType: GameObjects.Text
   cards: BingoCardSchema[]
@@ -79,7 +79,7 @@ class MultiplayerBingo extends Scene {
   endGameAndReset() {
     this.statusPanel.gameOver()
     this.statusPanel.resetDisplay()
-    this.cardHolder.destroy()
+    this.cardHolder!.clear()
     this.events.emit('endGame')
   }
 
@@ -150,12 +150,15 @@ class MultiplayerBingo extends Scene {
 
   async leaveRoom() {
     await this.room.leave(true)
-    this.cardHolder.destroy()
+    this.cardHolder!.destroy()
+    this.scoreboard.clear()
   }
 
   async startNewGame() {
     this.statusPanel.clear()
-    this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
+    if (this.cardHolder === undefined) {
+      this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
+    }
     this.room.send('ready')
   }
 

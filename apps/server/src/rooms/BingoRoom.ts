@@ -136,7 +136,6 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     if (p !== null) {
       const seat = p.seat.toString()
       this.state.players.delete(seat)
-      // this.state.scores.delete(p.name())
       this.bingoCards.delete(client.sessionId)
       this.createCpuPlayer(p.seat)
     }

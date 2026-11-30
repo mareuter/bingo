@@ -11,6 +11,11 @@ class NumberButton extends NumberPanel {
     this.on('pointerdown', this.handleClick, this)
   }
 
+  clear() {
+    this.setFillStyle(NUMBER_PANEL_FILL_COLOR)
+    this.isToggled = false
+  }
+
   handleClick() {
     if (this.isToggled) {
       this.setFillStyle(NUMBER_PANEL_FILL_COLOR)

@@ -54,6 +54,12 @@ class CardPanel {
     }
   }
 
+  clear() {
+    this.cardNumbers.forEach((cardNumber) => {
+      cardNumber.clear()
+    })
+  }
+
   destroy() {
     this.scene.events.off('bingoIWon!')
     this.iWonButton.buttonText.destroy()

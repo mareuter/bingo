@@ -51,6 +51,12 @@ class SchemaCardHolder {
     }
   }
 
+  clear() {
+    this.cardPanels.forEach((cardPanel) => {
+      cardPanel.clear()
+    })
+  }
+
   destroy() {
     this.scene.events.off('handleWinningCard')
     this.cardPanels.forEach((cardPanel) => {
