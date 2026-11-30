@@ -20,6 +20,10 @@ class SceneInfo {
     this.fifthLeft = this.width / 5
     this.fifthRight = 4 * this.fifthLeft
   }
+
+  fractionalWidth(fraction: number): number {
+    return fraction * this.width
+  }
 }
 
 export default SceneInfo

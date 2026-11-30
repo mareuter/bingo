@@ -51,7 +51,7 @@ class MultiplayerBingo extends Scene {
     this.scoreboard = new Scoreboard(this, 10, 745)
     this.gameType = this.add
       .text(
-        this.#sceneInfo.fifthRight,
+        this.#sceneInfo.fractionalWidth(7 / 8),
         750,
         this.registry.get(REGISTRY_KEYS.GAMETYPE),
         GAME_TYPE_FONT.toPhaserFontConfig(),
@@ -67,9 +67,16 @@ class MultiplayerBingo extends Scene {
       'changedata',
       (_parent: object, key: string, _value: number) => {
         if (key === REGISTRY_KEYS.GAMETYPE) {
-          this.room.send('setGameType', this.registry.get(REGISTRY_KEYS.GAMETYPE))
+          const gameType = this.registry.get(REGISTRY_KEYS.GAMETYPE)
+          if (this.room !== undefined) {
+            this.room.send('setGameType', gameType)
+          } else {
+            this.gameType.text = gameType
+          }
         } else {
-          this.room.send('getCards', this.registry.get(REGISTRY_KEYS.NUMCARDS))
+          if (this.room !== undefined) {
+            this.room.send('getCards', this.registry.get(REGISTRY_KEYS.NUMCARDS))
+          }
         }
       },
       this,
@@ -97,6 +104,13 @@ class MultiplayerBingo extends Scene {
     this.room.onMessage('gameMessage', (message) => {
       console.log('L: ', message)
       this.messagePanel.setAndClear(message, 1000)
+    })
+
+    this.room.onLeave((code) => {
+      console.log(`T: ${code}`)
+      this.events.emit('endGame')
+      this.events.emit('leaveRoom')
+      this.closeGame()
     })
     console.log('VV2')
     const callbacks = Callbacks.get(this.room)
@@ -148,10 +162,17 @@ class MultiplayerBingo extends Scene {
     console.log(`H: ${this.room.name}`)
   }
 
+  private closeGame() {
+    this.statusPanel.clear()
+    if (this.cardHolder !== undefined) {
+      this.cardHolder.destroy()
+    }
+    this.scoreboard.clear()
+  }
+
   async leaveRoom() {
     await this.room.leave(true)
-    this.cardHolder!.destroy()
-    this.scoreboard.clear()
+    this.closeGame()
   }
 
   async startNewGame() {

@@ -262,21 +262,13 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     } else {
       if (this.gameLeader!.verify(card, this.state.gameType)) {
         this.broadcast('gameMessage', `${player.name()} won!!!`)
-        await sleep(1500)
+        await sleep(2000)
         this.broadcast('gameMessage', 'Game Over!')
         this.state.gameOver = true
         await sleep(1500)
         player.incrementScore()
-        // const name = player.name()
         this.getScores()
         this.resetGame()
-        // let score = this.state.scores.get(name)
-        // if (score !== undefined) {
-        //   this.state.scores.set(name, ++score)
-        //   console.log(`W: ${this.state.scores.toJSON()}`)
-        //   await sleep(1000)
-        //   this.resetGame()
-        // }
       } else {
         this.handleWolfCry(player)
       }

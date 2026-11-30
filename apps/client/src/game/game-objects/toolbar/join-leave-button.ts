@@ -21,6 +21,8 @@ class JoinLeaveButton extends Button {
     })
 
     this.downImage.on('pointerdown', () => this.onClick())
+
+    this.scene.events.on('leaveRoom', () => this.reset())
   }
 
   onClick(): void {
@@ -32,11 +34,16 @@ class JoinLeaveButton extends Button {
       this.downImage.setInteractive()
     } else if (this.downImage.visible) {
       this.scene.events.emit('leaveRoom')
-      this.downImage.setVisible(false)
-      this.downImage.disableInteractive()
-      this.image.setVisible(true)
-      this.image.setInteractive()
+      this.reset()
     }
+  }
+
+  reset() {
+    this.downImage.setVisible(false)
+    this.downImage.disableInteractive()
+    this.image.setVisible(true)
+    this.image.clearTint()
+    this.image.setInteractive()
   }
 }
 

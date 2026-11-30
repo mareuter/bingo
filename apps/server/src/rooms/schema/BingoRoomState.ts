@@ -15,7 +15,6 @@ export class BingoRoomState extends Schema {
   @type('string') gameType: string = 'NONE'
   // The current Bingo ball
   @type('number') currentBingoBall: number = BingoBall.GAME_OVER
-  // Map of the client (player) scores
-  // @type({ map: 'number' }) scores = new MapSchema<number>()
+  // Player scores
   @type('string') scores = ''
 }
