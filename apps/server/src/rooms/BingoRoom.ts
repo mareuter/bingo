@@ -10,6 +10,7 @@ import { MAX_WOLF_CRIES } from '@repo/core/src/constants'
 import BingoCardSchema from './schema/BingoCardSchema'
 import { GAMETYPES } from '@repo/core/src/game-types'
 import { sortScores } from '@repo/core/src/helpers'
+import BingoBall from '@repo/core/src/bingo-ball'
 
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -159,6 +160,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     this.checkCpuCards()
     if (this.gameLeader!.isGameOver()) {
       this.ballCallDelay.clear()
+      this.setGameOverBall()
       this.state.gameOver = true
       console.log(`HHH: ${this.state.gameOver}`)
       this.broadcast('gameMessage', 'Game Over!')
@@ -166,6 +168,10 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
       this.broadcast('gameMessage', 'Nobody Won!')
       this.resetGame()
     }
+  }
+
+  private setGameOverBall() {
+    this.state.currentBingoBall = BingoBall.GAME_OVER
   }
 
   private checkCpuCards() {
@@ -264,6 +270,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
         this.broadcast('gameMessage', `${player.name()} won!!!`)
         await sleep(2000)
         this.broadcast('gameMessage', 'Game Over!')
+        this.setGameOverBall()
         this.state.gameOver = true
         await sleep(1500)
         player.incrementScore()
