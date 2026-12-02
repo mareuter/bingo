@@ -58,6 +58,7 @@ class MultiplayerBingo extends Scene {
       )
       .setOrigin(0.5)
 
+    this.events.on('newCards', this.newCards, this)
     this.events.on('startNewGame', this.startNewGame, this)
     this.events.on('haveMpWinningCard', this.haveWinningCard, this)
     this.events.on('joinRoom', this.joinRoom, this)
@@ -72,10 +73,6 @@ class MultiplayerBingo extends Scene {
             this.room.send('setGameType', gameType)
           } else {
             this.gameType.text = gameType
-          }
-        } else {
-          if (this.room !== undefined) {
-            this.room.send('getCards', this.registry.get(REGISTRY_KEYS.NUMCARDS))
           }
         }
       },
@@ -104,7 +101,7 @@ class MultiplayerBingo extends Scene {
     }
     this.room.onMessage('gameMessage', (message) => {
       console.log('L: ', message)
-      this.messagePanel.setAndClear(message, 1000)
+      this.messagePanel.setAndClear(message, 1500)
     })
 
     this.room.onLeave((code) => {
@@ -124,6 +121,7 @@ class MultiplayerBingo extends Scene {
         if (currentCards !== undefined) {
           console.log(`In cards: ${currentCards}`)
           this.cards = currentCards
+          this.showCards()
         }
       })
     })
@@ -163,6 +161,16 @@ class MultiplayerBingo extends Scene {
     console.log(`H: ${this.room.name}`)
   }
 
+  private newCards() {
+    if (this.room !== undefined) {
+      this.room.send('getCards', this.registry.get(REGISTRY_KEYS.NUMCARDS))
+    }
+  }
+
+  private createCardHolder() {
+    this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
+  }
+
   private closeGame() {
     this.statusPanel.clear()
     if (this.cardHolder !== undefined) {
@@ -176,12 +184,21 @@ class MultiplayerBingo extends Scene {
     this.closeGame()
   }
 
+  private showCards() {
+    if (this.cardHolder === undefined) {
+      this.createCardHolder()
+    } else {
+      this.cardHolder.destroy()
+      this.createCardHolder()
+    }
+  }
+
   async startNewGame() {
     this.statusPanel.clear()
-    if (this.cardHolder === undefined) {
-      this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
-    }
-    this.cardHolder.activate()
+    // if (this.cardHolder === undefined) {
+    //   this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
+    // }
+    this.cardHolder!.activate()
     this.room.send('ready')
   }
 
