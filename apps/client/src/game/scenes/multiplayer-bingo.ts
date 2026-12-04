@@ -89,7 +89,6 @@ class MultiplayerBingo extends Scene {
   }
 
   async joinRoom() {
-    console.log('VV')
     try {
       this.room = await client.joinOrCreate('bingo_room', {}, BingoRoomState)
       console.log('VV1')
@@ -99,6 +98,7 @@ class MultiplayerBingo extends Scene {
       this.events.emit('joinRoomFailed')
       return
     }
+
     this.room.onMessage('gameMessage', (message) => {
       console.log('L: ', message)
       this.messagePanel.setAndClear(message, 1500)
@@ -110,9 +110,9 @@ class MultiplayerBingo extends Scene {
       this.events.emit('leaveRoom')
       this.closeGame()
     })
-    console.log('VV2')
+
     const callbacks = Callbacks.get(this.room)
-    console.log('VV3')
+
     callbacks.onAdd('players', (player, sessionId) => {
       console.log('Player joined:', (player as PlayerSchema).sessionId, sessionId)
 
@@ -134,7 +134,7 @@ class MultiplayerBingo extends Scene {
         this.statusPanel.updateStatus(bb)
       }
     })
-    console.log('VV4')
+
     callbacks.listen('gameOver', (currentState, previousState) => {
       console.log(`R: ${previousState}, ${currentState}`)
       if (!previousState && currentState) {
@@ -142,7 +142,6 @@ class MultiplayerBingo extends Scene {
       }
     })
 
-    console.log('VV5')
     callbacks.listen('gameHasStarted', (currentState, previousState) => {
       console.log(`C: ${previousState}, ${currentState}`)
     })
