@@ -147,16 +147,13 @@ class MultiplayerBingo extends Scene {
       console.log(`C: ${previousState}, ${currentState}`)
     })
 
-    callbacks.listen('scores', (currentScores, previousScores) => {
-      console.log(`S: ${previousScores}, ${currentScores}`)
-      if (currentScores != undefined) {
-        console.log(`SS: ${currentScores}`)
-        this.scoreboard.update(currentScores)
-      }
-    })
-
     callbacks.listen('gameType', (currentGameType, _) => {
       this.gameType.text = currentGameType
+    })
+
+    callbacks.onChange('scores', (key1, value1) => {
+      console.log(`M: ${key1}, ${value1}`)
+      this.scoreboard.update(key1 as string, value1 as number)
     })
     console.log(`H: ${this.room.name}`)
   }

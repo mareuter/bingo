@@ -17,7 +17,8 @@ class PlayerSchema extends Schema {
   // Is player a computer
   @type('boolean') isCpu = false
 
-  score: number = 0
+  // Number of games player has won
+  @type('number') score: number = 0
 
   needsDisconnection: boolean = false
 

@@ -9,7 +9,6 @@ import BingoCard from '@repo/core/src/bingo-card'
 import { MAX_WOLF_CRIES } from '@repo/core/src/constants'
 import BingoCardSchema from './schema/BingoCardSchema'
 import { GAMETYPES } from '@repo/core/src/game-types'
-import { sortScores } from '@repo/core/src/helpers'
 import BingoBall from '@repo/core/src/bingo-ball'
 
 function sleep(ms: number) {
@@ -65,7 +64,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     p.isCpu = true
     const seatStr = seat.toString()
     this.state.players.set(seatStr, p)
-    // this.state.scores.set(p.name(), 0)
+    this.state.scores.set(p.name(), p.score)
     this.bingoCards.set(p.sessionId, [])
     const numCards = Math.floor(Math.random() * 3) + 1
     this.setPlayerCards(p, numCards)
@@ -96,13 +95,17 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
      */
     console.log(client.sessionId, 'joined!')
     const oldCpuPlayer = this.findCpuSeat()
+    console.log(`QQQ1: ${this.state.scores.size}`)
     if (!oldCpuPlayer) return
+    console.log(`QQ: ${oldCpuPlayer.name()}`)
     this.bingoCards.delete(oldCpuPlayer.sessionId)
-    // this.state.scores.delete(oldCpuPlayer.name())
+    this.state.scores.delete(oldCpuPlayer.name())
+    console.log(`QQQ2: ${this.state.scores.size}`)
     oldCpuPlayer.isCpu = false
     oldCpuPlayer.sessionId = client.sessionId
     this.setPlayerCards(oldCpuPlayer, numberOfCards)
-    // this.state.scores.set(oldCpuPlayer.name(), 0)
+    this.state.scores.set(oldCpuPlayer.name(), oldCpuPlayer.score)
+    console.log(`QQQ3: ${this.state.scores.size}`)
     client.send('gameMessage', 'You joined.')
     this.broadcast('gameMessage', `${oldCpuPlayer.name()} joined.`, { except: client })
     client.view = new StateView()
@@ -121,7 +124,6 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     } else {
       this.state.gameType = gameType
     }
-    this.getScores()
   }
 
   onLeave(client: Client, code: number) {
@@ -137,6 +139,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     if (p !== null) {
       const seat = p.seat.toString()
       this.state.players.delete(seat)
+      this.state.scores.delete(p.name())
       this.bingoCards.delete(client.sessionId)
       this.createCpuPlayer(p.seat)
     }
@@ -214,19 +217,6 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     return this.state.players.get(String(seatIndex))!
   }
 
-  private getScores() {
-    const scores = new Map<string, number>()
-    this.state.players.forEach((p: PlayerSchema) => {
-      scores.set(p.name(), p.score)
-    })
-    const sortedMap = sortScores(scores)
-    let scoreline = ''
-    sortedMap.forEach((score: number, name: string) => {
-      scoreline += `${name}:   ${score}  `
-    })
-    this.state.scores = scoreline
-  }
-
   private getCards(c: Client, nc: number) {
     const player = this.findPlayerBySession(c.sessionId)
     if (player === null) {
@@ -261,6 +251,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
   }
 
   private async handleWinningCard(player: PlayerSchema, id: string) {
+    console.log(`K: ${player.name()}, ${id}`)
     this.ballCallDelay.pause()
     const card = this.bingoCards.get(player.sessionId)!.find((u) => u.getSignature() === id)
     if (card === undefined) {
@@ -268,13 +259,14 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     } else {
       if (this.gameLeader!.verify(card, this.state.gameType)) {
         this.broadcast('gameMessage', `${player.name()} won!!!`)
+        // this.state.gameOver = true
         await sleep(2000)
         this.broadcast('gameMessage', 'Game Over!')
         this.setGameOverBall()
         this.state.gameOver = true
         await sleep(1500)
         player.incrementScore()
-        this.getScores()
+        this.state.scores.set(player.name(), player.score)
         this.resetGame()
       } else {
         this.handleWolfCry(player)
