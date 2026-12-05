@@ -90,7 +90,14 @@ class MultiplayerBingo extends Scene {
 
   async joinRoom() {
     try {
-      this.room = await client.joinOrCreate('bingo_room', {}, BingoRoomState)
+      this.room = await client.joinOrCreate(
+        'bingo_room',
+        {
+          numberOfCards: this.registry.get(REGISTRY_KEYS.NUMCARDS),
+          gameType: this.registry.get(REGISTRY_KEYS.GAMETYPE),
+        },
+        BingoRoomState,
+      )
       console.log('VV1')
     } catch (e) {
       console.log(`Cannot connect: ${e}`)
@@ -147,12 +154,19 @@ class MultiplayerBingo extends Scene {
     })
 
     callbacks.listen('gameType', (currentGameType, _) => {
+      console.log(`X: ${currentGameType}`)
       this.gameType.text = currentGameType
     })
 
     callbacks.onChange('scores', (key1, value1) => {
       console.log(`M: ${key1}, ${value1}`)
-      this.scoreboard.update(key1 as string, value1 as number)
+      if (value1 !== undefined) {
+        this.scoreboard.update(key1 as string, value1 as number)
+      }
+    })
+    callbacks.onRemove('scores', (value2, key2) => {
+      console.log(`MM: ${key2}, ${value2}`)
+      this.scoreboard.remove(key2 as string, value2 as number)
     })
     console.log(`H: ${this.room.name}`)
   }

@@ -32,6 +32,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
         console.log('Z')
         this.gameLeader?.waiting()
         this.broadcast('gameMessage', `Game starts in ${this.startGameTimeout} seconds`)
+        console.log(`E: ${this.state.gameType}`)
         this.startGameDelay = this.clock.setTimeout(() => this.startGame(), this.startGameTimeout * 1000)
       } else {
         const remaining = (this.startGameTimeout * 1000 - this.startGameDelay.elapsedTime) / 1000
@@ -110,16 +111,12 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     this.broadcast('gameMessage', `${oldCpuPlayer.name()} joined.`, { except: client })
     client.view = new StateView()
     client.view.add(oldCpuPlayer)
-    let numHuman = 0
-    for (const p of this.state.players.values()) {
-      if (!p.isCpu) {
-        numHuman++
-      }
-    }
-    if (numHuman === this.maxClients) {
+
+    const numHumans = this.numberOfHumans()
+    if (numHumans === this.maxClients) {
       this.lock()
     }
-    if (gameType === this.state.gameType) {
+    if (numHumans > 1 && gameType === this.state.gameType) {
       client.send('gameMessage', `Game type already set: ${this.state.gameType}`)
     } else {
       this.state.gameType = gameType
@@ -224,6 +221,16 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     }
     this.setPlayerCards(player, nc)
     c.view?.add(player)
+  }
+
+  private numberOfHumans(): number {
+    let numHuman = 0
+    for (const p of this.state.players.values()) {
+      if (!p.isCpu) {
+        numHuman++
+      }
+    }
+    return numHuman
   }
 
   private resetWolfCries() {
