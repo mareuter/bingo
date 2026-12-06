@@ -59,19 +59,6 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     },
   }
 
-  private createCpuPlayer(seat: number) {
-    const p = new PlayerSchema()
-    p.seat = seat
-    p.sessionId = `Cpu${seat}`
-    p.isCpu = true
-    const seatStr = seat.toString()
-    this.state.players.set(seatStr, p)
-    this.state.scores.set(p.name(), p.score)
-    this.bingoCards.set(p.sessionId, [])
-    const numCards = Math.floor(Math.random() * 3) + 1
-    this.setPlayerCards(p, numCards)
-  }
-
   onCreate({ startGameTimeout = 10, ballCallInterval = 3, bagOfBalls = undefined }: CreateOptions) {
     /**
      * Called when a new room is created.
@@ -171,10 +158,6 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     }
   }
 
-  private setGameOverBall() {
-    this.state.currentBingoBall = BingoBall.GAME_OVER
-  }
-
   private checkCpuCards() {
     for (const player of this.state.players.values()) {
       if (player.isCpu) {
@@ -193,6 +176,19 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
         }
       }
     }
+  }
+
+  private createCpuPlayer(seat: number) {
+    const p = new PlayerSchema()
+    p.seat = seat
+    p.sessionId = `Cpu${seat}`
+    p.isCpu = true
+    const seatStr = seat.toString()
+    this.state.players.set(seatStr, p)
+    this.state.scores.set(p.name(), p.score)
+    this.bingoCards.set(p.sessionId, [])
+    const numCards = Math.floor(Math.random() * 3) + 1
+    this.setPlayerCards(p, numCards)
   }
 
   private findCpuSeat(): PlayerSchema | null {
@@ -222,40 +218,6 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     }
     this.setPlayerCards(player, nc)
     c.view?.add(player)
-  }
-
-  private numberOfHumans(): number {
-    let numHuman = 0
-    for (const p of this.state.players.values()) {
-      if (!p.isCpu) {
-        numHuman++
-      }
-    }
-    return numHuman
-  }
-
-  private resetWolfCries() {
-    this.state.players.forEach((p: PlayerSchema) => {
-      if (!p.isCpu) {
-        p.wolfCries = 0
-      }
-    })
-  }
-
-  private setPlayerCards(p: PlayerSchema, n: number) {
-    this.bingoCards.set(p.sessionId, [])
-    p.cards.clear()
-    console.log(`Q: ${p.sessionId}, ${n}`)
-    for (let i = 0; i < n; i++) {
-      const c = new BingoCard()
-      this.gameLeader!.signCard(c)
-      this.bingoCards.get(p.sessionId)?.push(c)
-      console.log('R')
-      const bcs = new BingoCardSchema()
-      bcs.signature = c.getSignature()!
-      bcs.values = c.toString()
-      p.cards.push(bcs)
-    }
   }
 
   private async handleWinningCard(player: PlayerSchema, id: string) {
@@ -307,6 +269,16 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     }
   }
 
+  private numberOfHumans(): number {
+    let numHuman = 0
+    for (const p of this.state.players.values()) {
+      if (!p.isCpu) {
+        numHuman++
+      }
+    }
+    return numHuman
+  }
+
   private resetGame() {
     console.log('II')
     this.ballCallDelay.clear()
@@ -316,6 +288,34 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     this.resetWolfCries()
     console.log('III')
     this.unlock()
+  }
+
+  private resetWolfCries() {
+    this.state.players.forEach((p: PlayerSchema) => {
+      if (!p.isCpu) {
+        p.wolfCries = 0
+      }
+    })
+  }
+
+  private setGameOverBall() {
+    this.state.currentBingoBall = BingoBall.GAME_OVER
+  }
+
+  private setPlayerCards(p: PlayerSchema, n: number) {
+    this.bingoCards.set(p.sessionId, [])
+    p.cards.clear()
+    console.log(`Q: ${p.sessionId}, ${n}`)
+    for (let i = 0; i < n; i++) {
+      const c = new BingoCard()
+      this.gameLeader!.signCard(c)
+      this.bingoCards.get(p.sessionId)?.push(c)
+      console.log('R')
+      const bcs = new BingoCardSchema()
+      bcs.signature = c.getSignature()!
+      bcs.values = c.toString()
+      p.cards.push(bcs)
+    }
   }
 
   private startGame() {

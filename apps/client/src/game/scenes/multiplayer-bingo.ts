@@ -81,12 +81,28 @@ class MultiplayerBingo extends Scene {
     )
   }
 
+  private createCardHolder() {
+    this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
+  }
+
+  private closeGame() {
+    this.statusPanel.clear()
+    if (this.cardHolder !== undefined) {
+      this.cardHolder.destroy()
+    }
+    this.scoreboard.clear()
+  }
+
   endGameAndReset() {
     this.statusPanel.gameOver()
     this.statusPanel.resetDisplay()
     this.cardHolder!.clear()
     this.cardHolder!.deactivate()
     this.events.emit(GAME_EVENTS.ENDGAME)
+  }
+
+  haveWinningCard(card: BingoCard) {
+    this.room.send('haveWinningCard', card.getSignature())
   }
 
   async joinRoom() {
@@ -179,27 +195,15 @@ class MultiplayerBingo extends Scene {
     console.log(`H: ${this.room.name}`)
   }
 
+  async leaveRoom() {
+    await this.room.leave(true)
+    this.closeGame()
+  }
+
   private newCards() {
     if (this.room !== undefined) {
       this.room.send('getCards', this.registry.get(REGISTRY_KEYS.NUMCARDS))
     }
-  }
-
-  private createCardHolder() {
-    this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
-  }
-
-  private closeGame() {
-    this.statusPanel.clear()
-    if (this.cardHolder !== undefined) {
-      this.cardHolder.destroy()
-    }
-    this.scoreboard.clear()
-  }
-
-  async leaveRoom() {
-    await this.room.leave(true)
-    this.closeGame()
   }
 
   private showCards() {
@@ -220,10 +224,6 @@ class MultiplayerBingo extends Scene {
     } else {
       this.events.emit(GAME_EVENTS.STARTNEWGAME)
     }
-  }
-
-  haveWinningCard(card: BingoCard) {
-    this.room.send('haveWinningCard', card.getSignature())
   }
 }
 

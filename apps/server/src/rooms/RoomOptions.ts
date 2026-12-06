@@ -1,12 +1,12 @@
 import BagOfBalls from '@repo/core/src/bag-of-balls'
 
 export interface CreateOptions {
-  startGameTimeout: number
-  ballCallInterval: number
   bagOfBalls: BagOfBalls | undefined
+  ballCallInterval: number
+  startGameTimeout: number
 }
 
 export interface GameOptions {
-  numberOfCards: number
   gameType: string
+  numberOfCards: number
 }
