@@ -8,11 +8,14 @@ class Toolbar {
   gameOptionsButton: GameOptionsButton
   toneButton: ToneButton
 
-  constructor(scene: Scene, x: number, y: number) {
+  constructor(scene: Scene, x: number, y: number, setOffsets: number[] | undefined) {
     const offsetX = 70
-    this.startGameButton = new StartGameButton(scene, x - offsetX, y)
-    this.gameOptionsButton = new GameOptionsButton(scene, x, y)
-    this.toneButton = new ToneButton(scene, x + offsetX, y)
+    if (setOffsets === undefined) {
+      setOffsets = [x - offsetX, x, x + offsetX]
+    }
+    this.startGameButton = new StartGameButton(scene, setOffsets[0]!, y)
+    this.gameOptionsButton = new GameOptionsButton(scene, setOffsets[1]!, y)
+    this.toneButton = new ToneButton(scene, setOffsets[2]!, y)
   }
 }
 
