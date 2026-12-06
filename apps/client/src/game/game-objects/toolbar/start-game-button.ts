@@ -3,9 +3,11 @@ import ToggleButton from '../../toggle-button'
 import { GAME_EVENTS } from '../../common'
 
 class StartGameButton extends ToggleButton {
-  constructor(scene: Scene, x: number, y: number) {
+  constructor(scene: Scene, x: number, y: number, startDisabled: boolean = false) {
     super(scene, x, y, 'start-game-button')
-    this.disable()
+    if (startDisabled) {
+      this.disable()
+    }
 
     this.scene.events.on(GAME_EVENTS.JOINROOM, () => this.enable())
     this.scene.events.on(GAME_EVENTS.STARTNEWGAME, () => this.disable())

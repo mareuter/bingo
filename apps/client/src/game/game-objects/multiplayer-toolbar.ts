@@ -10,7 +10,7 @@ class MultiplayerToolbar extends Toolbar {
   newCardsButton: NewCardsButton
 
   constructor(scene: Scene, x: number, y: number) {
-    super(scene, x, y, [x, x + OFFSETX, x + 2 * OFFSETX])
+    super(scene, x, y, true, [x, x + OFFSETX, x + 2 * OFFSETX])
     this.joinLeaveButton = new JoinLeaveButton(scene, x - 2 * OFFSETX, y + 1)
     this.newCardsButton = new NewCardsButton(scene, x - OFFSETX, y - 2)
   }
