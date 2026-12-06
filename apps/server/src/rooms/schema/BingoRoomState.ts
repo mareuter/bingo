@@ -1,12 +1,11 @@
 import { MapSchema, Schema, type, view } from '@colyseus/schema'
 import PlayerSchema from './PlayerSchema'
 import BingoBall from '@repo/core/src/bingo-ball'
+import { GAMESTATE } from '@repo/core/src/game-state'
 
 export class BingoRoomState extends Schema {
-  // Boolean indicating whether the game has started
-  @type('boolean') gameHasStarted: boolean = false
-  // Boolean indicating whether the game is over
-  @type('boolean') gameOver: boolean = false
+  // Current game state
+  @type('string') gameState: string = GAMESTATE.IDLE
   // Map of players, where keys are player session IDs and values are instances of the Player class
   @view() @type({ map: PlayerSchema }) players = new MapSchema<PlayerSchema>()
   // Number of players

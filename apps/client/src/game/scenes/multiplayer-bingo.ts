@@ -17,6 +17,7 @@ import PlayerSchema from '@repo/server/src/rooms/schema/PlayerSchema'
 import { BingoRoomState } from '@repo/server/src/rooms/schema/BingoRoomState'
 import SchemaCardHolder from '../game-objects/schema-card-holder'
 import Scoreboard from '../game-objects/scoreboard'
+import { GAMESTATE } from '@repo/core/src/game-state'
 
 class MultiplayerBingo extends Scene {
   #sceneInfo: SceneInfo
@@ -120,6 +121,24 @@ class MultiplayerBingo extends Scene {
 
     const callbacks = Callbacks.get(this.room)
 
+    callbacks.listen('gameState', (currentState, previousState) => {
+      console.log(`T: ${previousState}, ${currentState}`)
+      switch (currentState) {
+        case GAMESTATE.PLAYING:
+          this.cardHolder!.activate()
+          this.events.emit('playingGame')
+          break
+        case GAMESTATE.CHECKINGCARD:
+          this.cardHolder!.deactivate()
+          break
+        case GAMESTATE.GAMEOVER:
+          this.endGameAndReset()
+          break
+        default:
+          console.log(`T1: Game state: ${currentState}`)
+      }
+    })
+
     callbacks.onAdd('players', (player, sessionId) => {
       console.log('Player joined:', (player as PlayerSchema).sessionId, sessionId)
 
@@ -140,17 +159,6 @@ class MultiplayerBingo extends Scene {
         // console.log("K: ", bb)
         this.statusPanel.updateStatus(bb)
       }
-    })
-
-    callbacks.listen('gameOver', (currentState, previousState) => {
-      console.log(`R: ${previousState}, ${currentState}`)
-      if (!previousState && currentState) {
-        this.endGameAndReset()
-      }
-    })
-
-    callbacks.listen('gameHasStarted', (currentState, previousState) => {
-      console.log(`C: ${previousState}, ${currentState}`)
     })
 
     callbacks.listen('gameType', (currentGameType, _) => {
@@ -203,16 +211,18 @@ class MultiplayerBingo extends Scene {
     }
   }
 
-  async startNewGame() {
+  startNewGame(noSignal: boolean = true) {
+    console.log(`In startNewGame function: ${noSignal}`)
     this.statusPanel.clear()
-    // if (this.cardHolder === undefined) {
-    //   this.cardHolder = new SchemaCardHolder(this, this.#sceneInfo.width, this.cards)
-    // }
     this.cardHolder!.activate()
-    this.room.send('ready')
+    if (noSignal) {
+      this.room.send('ready')
+    } else {
+      this.events.emit('startNewGame')
+    }
   }
 
-  async haveWinningCard(card: BingoCard) {
+  haveWinningCard(card: BingoCard) {
     this.room.send('haveWinningCard', card.getSignature())
   }
 }

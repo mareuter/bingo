@@ -7,6 +7,7 @@ class GameOptionsButton extends ToggleButton {
     super(scene, x, y, 'game-options-button')
 
     this.scene.events.on('startNewGame', () => this.disable())
+    this.scene.events.on('playingGame', () => this.disable())
     this.scene.events.on('endGame', () => this.enable())
   }
 

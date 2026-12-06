@@ -7,6 +7,7 @@ import { BingoRoomState } from '../src/rooms/schema/BingoRoomState'
 import { CreateOptions, GameOptions } from '../src/rooms/RoomOptions'
 
 import ShortBag from '@repo/core/tests/test-bags/short-bag'
+import { GAMESTATE } from '@repo/core/src/game-state'
 // import { RoomOptions } from 'colyseus'
 
 describe('testing your Colyseus app', () => {
@@ -33,8 +34,7 @@ describe('testing your Colyseus app', () => {
     const state = (await client1State) as BingoRoomState
 
     const stateJSON = client1.state.toJSON()
-    expect(stateJSON.gameHasStarted).toBeFalsy()
-    expect(stateJSON.gameOver).toBeFalsy()
+    expect(stateJSON.gameState).toBe(GAMESTATE.IDLE)
     expect(stateJSON.numPlayers).toBe(4)
     expect(stateJSON.gameType).toBe('Classic')
     expect(state.currentBingoBall).toBe(-2)
@@ -91,8 +91,8 @@ describe('testing your Colyseus app', () => {
 
     await room.waitForNextPatch()
 
-    expect(client1.state.gameHasStarted).toBeTruthy()
-    expect(client2.state.gameHasStarted).toBeTruthy()
+    expect(client1.state.gameState).toBe(GAMESTATE.PLAYING)
+    expect(client2.state.gameState).toBe(GAMESTATE.PLAYING)
 
     expect(client1.state.currentBingoBall).toBe(-2)
     expect(client2.state.currentBingoBall).toBe(-2)

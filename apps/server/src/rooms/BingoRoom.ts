@@ -31,6 +31,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
       if (!this.gameLeader?.isWaiting()) {
         console.log('Z')
         this.gameLeader?.waiting()
+        this.state.gameState = this.gameLeader!.gameState
         this.broadcast('gameMessage', `Game starts in ${this.startGameTimeout} seconds`)
         console.log(`E: ${this.state.gameType}`)
         this.startGameDelay = this.clock.setTimeout(() => this.startGame(), this.startGameTimeout * 1000)
@@ -71,7 +72,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     this.setPlayerCards(p, numCards)
   }
 
-  onCreate({ startGameTimeout = 5, ballCallInterval = 3, bagOfBalls = undefined }: CreateOptions) {
+  onCreate({ startGameTimeout = 10, ballCallInterval = 3, bagOfBalls = undefined }: CreateOptions) {
     /**
      * Called when a new room is created.
      */
@@ -161,8 +162,8 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     if (this.gameLeader!.isGameOver()) {
       this.ballCallDelay.clear()
       this.setGameOverBall()
-      this.state.gameOver = true
-      console.log(`HHH: ${this.state.gameOver}`)
+      this.state.gameState = this.gameLeader!.gameState
+      console.log(`ZZZ5: ${this.state.gameState}`)
       this.broadcast('gameMessage', 'Game Over!')
       await sleep(2000)
       this.broadcast('gameMessage', 'Nobody Won!')
@@ -259,6 +260,13 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
 
   private async handleWinningCard(player: PlayerSchema, id: string) {
     console.log(`K: ${player.name()}, ${id}`)
+    if (this.gameLeader!.isCheckingCard()) {
+      console.log('Already have possible winning card.')
+      return
+    }
+    this.gameLeader!.checkingCard()
+    this.state.gameState = this.gameLeader!.gameState
+    console.log(`ZZZ4: ${this.state.gameState}`)
     this.ballCallDelay.pause()
     const card = this.bingoCards.get(player.sessionId)!.find((u) => u.getSignature() === id)
     if (card === undefined) {
@@ -266,20 +274,24 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     } else {
       if (this.gameLeader!.verify(card, this.state.gameType)) {
         this.broadcast('gameMessage', `${player.name()} won!!!`)
-        // this.state.gameOver = true
         await sleep(2000)
         this.broadcast('gameMessage', 'Game Over!')
         this.setGameOverBall()
-        this.state.gameOver = true
+        this.gameLeader!.gameOver()
+        this.state.gameState = this.gameLeader!.gameState
         await sleep(1500)
         player.incrementScore()
         this.state.scores.set(player.name(), player.score)
         this.resetGame()
+        return
       } else {
         this.handleWolfCry(player)
       }
     }
     this.ballCallDelay.resume()
+    this.gameLeader!.resumeGame()
+    this.state.gameState = this.gameLeader!.gameState
+    console.log(`ZZZ3: ${this.state.gameState}`)
   }
 
   private handleWolfCry(p: PlayerSchema) {
@@ -299,16 +311,18 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     console.log('II')
     this.ballCallDelay.clear()
     this.gameLeader!.reset(true)
+    console.log(`ZZZ1: ${this.gameLeader!.gameState}`)
+    this.state.gameState = this.gameLeader!.gameState
     this.resetWolfCries()
-    this.state.gameHasStarted = false
-    this.state.gameOver = false
     console.log('III')
     this.unlock()
   }
 
   private startGame() {
     console.log('ZZ')
-    this.state.gameHasStarted = true
+    this.gameLeader!.resumeGame()
+    this.state.gameState = this.gameLeader!.gameState
+    console.log(`ZZZ2: ${this.state.gameState}`)
     this.lock()
     this.broadcast('gameMessage', 'Game starts now!')
     this.ballCallDelay = this.clock.setInterval(() => this.announceBall(), this.ballCallInterval * 1000)

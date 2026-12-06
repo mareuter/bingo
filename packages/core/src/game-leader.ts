@@ -48,19 +48,35 @@ class GameLeader {
     return this.#bagOfBalls.length
   }
 
-  isIdle() {
+  checkingCard() {
+    this.#gameState = GAMESTATE.CHECKINGCARD
+  }
+
+  gameOver() {
+    this.#gameState = GAMESTATE.GAMEOVER
+  }
+
+  get gameState(): GameState {
+    return this.#gameState!
+  }
+
+  isCheckingCard(): boolean {
+    return this.#gameState === GAMESTATE.CHECKINGCARD
+  }
+
+  isIdle(): boolean {
     return this.#gameState === GAMESTATE.IDLE
   }
 
-  isGameOver() {
+  isGameOver(): boolean {
     return this.#gameState === GAMESTATE.GAMEOVER
   }
 
-  isPlaying() {
+  isPlaying(): boolean {
     return this.#gameState === GAMESTATE.PLAYING
   }
 
-  isWaiting() {
+  isWaiting(): boolean {
     return this.#gameState === GAMESTATE.WAITING
   }
 
@@ -76,6 +92,10 @@ class GameLeader {
 
   resetAnnouncedBalls() {
     this.#announcedBalls = [new BingoBall(BingoBall.FREE_SPACE)]
+  }
+
+  resumeGame() {
+    this.#gameState = GAMESTATE.PLAYING
   }
 
   signCard(card: BingoCard): void {

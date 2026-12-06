@@ -6,6 +6,7 @@ class NewCardsButton extends ToggleButton {
     super(scene, x, y, 'new-cards-button')
 
     this.scene.events.on('startNewGame', () => this.disable())
+    this.scene.events.on('playingGame', () => this.disable())
     this.scene.events.on('endGame', () => this.enable())
   }
 
