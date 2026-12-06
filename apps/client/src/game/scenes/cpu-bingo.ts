@@ -13,7 +13,7 @@ import StatusPanel from '../game-objects/status-panel'
 import CardHolder from '../game-objects/card-holder'
 import Toolbar from '../game-objects/toolbar'
 import { GAME_TYPE_FONT, SCORE_PANEL_FONT } from '../font-configs'
-import { GAME_KEYS, REGISTRY_KEYS } from '../common'
+import { GAME_EVENTS, GAME_KEYS, REGISTRY_KEYS } from '../common'
 import Player from '@repo/core/src/player'
 import CpuCardHolder from '../game-objects/cpu-card-holder'
 
@@ -87,8 +87,8 @@ class CpuBingo extends Scene {
       )
       .setOrigin(0.5)
 
-    this.events.on('startNewGame', this.startNewGame, this)
-    this.events.on('haveWinningCard', this.haveWinningCard, this)
+    this.events.on(GAME_EVENTS.STARTNEWGAME, this.startNewGame, this)
+    this.events.on(GAME_EVENTS.HAVEWINNINGCARD, this.haveWinningCard, this)
 
     this.registry.events.on(
       'changedata',
@@ -134,7 +134,7 @@ class CpuBingo extends Scene {
       this.announceTone.play()
     }
     this.statusPanel.updateStatus(bb)
-    this.events.emit('announceBall', this.gameLeader, this.registry.get(REGISTRY_KEYS.GAMETYPE))
+    this.events.emit(GAME_EVENTS.ANNOUNCEBALL, this.gameLeader, this.registry.get(REGISTRY_KEYS.GAMETYPE))
     if (this.gameLeader.isGameOver()) {
       this.updateGameEvent.paused = true
       await this.endGameAndReset(['Game Over!', 'Nobody Won!'])
@@ -150,7 +150,7 @@ class CpuBingo extends Scene {
     this.cardHolder.destroy()
     this.cpuCardHolder.destroy()
     this.gameLeader.reset()
-    this.events.emit('endGame')
+    this.events.emit(GAME_EVENTS.ENDGAME)
   }
 
   async haveWinningCard(player: Player, card: BingoCard) {

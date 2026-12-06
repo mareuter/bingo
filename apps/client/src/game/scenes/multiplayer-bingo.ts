@@ -8,7 +8,7 @@ import MultiplayerToolbar from '../game-objects/multiplayer-toolbar'
 import type BingoCard from '@repo/core/src/bingo-card'
 import SceneInfo from '../scene-info'
 import { GAMETYPES } from '@repo/core/src/game-types'
-import { GAME_KEYS, REGISTRY_KEYS } from '../common'
+import { GAME_EVENTS, GAME_KEYS, REGISTRY_KEYS } from '../common'
 import { GAME_TYPE_FONT } from '../font-configs'
 
 import BingoBall from '@repo/core/src/bingo-ball'
@@ -59,11 +59,11 @@ class MultiplayerBingo extends Scene {
       )
       .setOrigin(0.5)
 
-    this.events.on('newCards', this.newCards, this)
-    this.events.on('startNewGame', this.startNewGame, this)
-    this.events.on('haveMpWinningCard', this.haveWinningCard, this)
-    this.events.on('joinRoom', this.joinRoom, this)
-    this.events.on('leaveRoom', this.leaveRoom, this)
+    this.events.on(GAME_EVENTS.NEWCARDS, this.newCards, this)
+    this.events.on(GAME_EVENTS.STARTNEWGAME, this.startNewGame, this)
+    this.events.on(GAME_EVENTS.HAVEMPWINNINGCARD, this.haveWinningCard, this)
+    this.events.on(GAME_EVENTS.JOINROOM, this.joinRoom, this)
+    this.events.on(GAME_EVENTS.LEAVEROOM, this.leaveRoom, this)
 
     this.registry.events.on(
       'changedata',
@@ -86,7 +86,7 @@ class MultiplayerBingo extends Scene {
     this.statusPanel.resetDisplay()
     this.cardHolder!.clear()
     this.cardHolder!.deactivate()
-    this.events.emit('endGame')
+    this.events.emit(GAME_EVENTS.ENDGAME)
   }
 
   async joinRoom() {
@@ -103,7 +103,7 @@ class MultiplayerBingo extends Scene {
     } catch (e) {
       console.log(`Cannot connect: ${e}`)
       await this.messagePanel.setAndClear('Joining Bing Room Failed!', 1000)
-      this.events.emit('joinRoomFailed')
+      this.events.emit(GAME_EVENTS.JOINROOMFAILED)
       return
     }
 
@@ -114,8 +114,8 @@ class MultiplayerBingo extends Scene {
 
     this.room.onLeave((code) => {
       console.log(`T: ${code}`)
-      this.events.emit('endGame')
-      this.events.emit('leaveRoom')
+      this.events.emit(GAME_EVENTS.ENDGAME)
+      this.events.emit(GAME_EVENTS.LEAVEROOM)
       this.closeGame()
     })
 
@@ -126,7 +126,7 @@ class MultiplayerBingo extends Scene {
       switch (currentState) {
         case GAMESTATE.PLAYING:
           this.cardHolder!.activate()
-          this.events.emit('playingGame')
+          this.events.emit(GAME_EVENTS.PLAYINGGAME)
           break
         case GAMESTATE.CHECKINGCARD:
           this.cardHolder!.deactivate()
@@ -218,7 +218,7 @@ class MultiplayerBingo extends Scene {
     if (noSignal) {
       this.room.send('ready')
     } else {
-      this.events.emit('startNewGame')
+      this.events.emit(GAME_EVENTS.STARTNEWGAME)
     }
   }
 

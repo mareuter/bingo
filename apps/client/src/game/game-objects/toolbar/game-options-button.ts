@@ -1,14 +1,14 @@
 import { Scene } from 'phaser'
 import ToggleButton from '../../toggle-button'
-import { GAME_KEYS } from '../../common'
+import { GAME_EVENTS, GAME_KEYS } from '../../common'
 
 class GameOptionsButton extends ToggleButton {
   constructor(scene: Scene, x: number, y: number) {
     super(scene, x, y, 'game-options-button')
 
-    this.scene.events.on('startNewGame', () => this.disable())
-    this.scene.events.on('playingGame', () => this.disable())
-    this.scene.events.on('endGame', () => this.enable())
+    this.scene.events.on(GAME_EVENTS.STARTNEWGAME, () => this.disable())
+    this.scene.events.on(GAME_EVENTS.PLAYINGGAME, () => this.disable())
+    this.scene.events.on(GAME_EVENTS.ENDGAME, () => this.enable())
   }
 
   onClick(): void {

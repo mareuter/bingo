@@ -5,6 +5,7 @@ import NumberPanel from './number-panel'
 import { COLUMNS } from '@repo/core/src/constants'
 import BingoBall from '@repo/core/src/bingo-ball'
 import IWonButton from './iwon-button'
+import { GAME_EVENTS } from '../common'
 
 class CardPanel {
   scene: Scene
@@ -44,7 +45,7 @@ class CardPanel {
     const yp = 6 * NumberPanel.side + this.y
     const width = COLUMNS.length * NumberPanel.side
     this.iWonButton = new IWonButton(this.scene, this.x, yp, width, NumberPanel.side, this.bingoCard.getSignature()!)
-    this.scene.events.on('bingoIWon!', this.handleWinningCard, this)
+    this.scene.events.on(GAME_EVENTS.BINGOIWON, this.handleWinningCard, this)
   }
 
   handleWinningCard(id: string) {
@@ -61,7 +62,7 @@ class CardPanel {
   }
 
   destroy() {
-    this.scene.events.off('bingoIWon!')
+    this.scene.events.off(GAME_EVENTS.BINGOIWON)
     this.iWonButton.buttonText.destroy()
     this.iWonButton.destroy()
     this.cardNumbers.forEach((cardNumber) => {

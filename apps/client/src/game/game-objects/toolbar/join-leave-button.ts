@@ -1,6 +1,6 @@
 import { GameObjects, Scene } from 'phaser'
 import Button from '../../button'
-import { TOOLBAR_BUTTON_HOVER_TINT } from '../../common'
+import { GAME_EVENTS, TOOLBAR_BUTTON_HOVER_TINT } from '../../common'
 
 class JoinLeaveButton extends Button {
   protected downImage: GameObjects.Image
@@ -22,18 +22,18 @@ class JoinLeaveButton extends Button {
 
     this.downImage.on('pointerdown', () => this.onClick())
 
-    this.scene.events.on('leaveRoom', () => this.reset())
+    this.scene.events.on(GAME_EVENTS.LEAVEROOM, () => this.reset())
   }
 
   onClick(): void {
     if (this.image.visible) {
-      this.scene.events.emit('joinRoom')
+      this.scene.events.emit(GAME_EVENTS.JOINROOM)
       this.image.setVisible(false)
       this.image.disableInteractive()
       this.downImage.setVisible(true)
       this.downImage.setInteractive()
     } else if (this.downImage.visible) {
-      this.scene.events.emit('leaveRoom')
+      this.scene.events.emit(GAME_EVENTS.LEAVEROOM)
       this.reset()
     }
   }

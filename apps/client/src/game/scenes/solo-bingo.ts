@@ -13,7 +13,7 @@ import StatusPanel from '../game-objects/status-panel'
 import CardHolder from '../game-objects/card-holder'
 import Toolbar from '../game-objects/toolbar'
 import { GAME_TYPE_FONT } from '../font-configs'
-import { GAME_KEYS, REGISTRY_KEYS } from '../common'
+import { GAME_EVENTS, GAME_KEYS, REGISTRY_KEYS } from '../common'
 
 class SoloBingo extends Scene {
   #sceneInfo: SceneInfo
@@ -56,8 +56,8 @@ class SoloBingo extends Scene {
       )
       .setOrigin(0.5)
 
-    this.events.on('startNewGame', this.startNewGame, this)
-    this.events.on('haveWinningCard', this.handleWinningCard, this)
+    this.events.on(GAME_EVENTS.STARTNEWGAME, this.startNewGame, this)
+    this.events.on(GAME_EVENTS.HAVEWINNINGCARD, this.handleWinningCard, this)
 
     this.registry.events.on(
       'changedata',
@@ -107,7 +107,7 @@ class SoloBingo extends Scene {
     this.statusPanel.resetDisplay()
     this.cardHolder.destroy()
     this.gameLeader.reset()
-    this.events.emit('endGame')
+    this.events.emit(GAME_EVENTS.ENDGAME)
   }
 
   async handleWinningCard(player: Player, card: BingoCard) {

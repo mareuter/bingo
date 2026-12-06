@@ -28,3 +28,18 @@ export const REGISTRY_KEYS = {
 export type SceneData = {
   bingoScene: string
 }
+
+export const GAME_EVENTS = {
+  ANNOUNCEBALL: 'announceBall',
+  BINGOIWON: 'bingoIWon!',
+  ENDGAME: 'endGame',
+  HANDLEWINNINGCARD: 'handleWinningCard',
+  HAVEMPWINNINGCARD: 'haveMpWinningCard',
+  HAVEWINNINGCARD: 'haveWinningCard',
+  JOINROOM: 'joinRoom',
+  JOINROOMFAILED: 'joinRoomFailed',
+  LEAVEROOM: 'leaveRoom',
+  NEWCARDS: 'newCards',
+  PLAYINGGAME: 'playingGame',
+  STARTNEWGAME: 'startNewGame',
+}
