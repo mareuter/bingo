@@ -23,6 +23,7 @@ class JoinLeaveButton extends Button {
     this.downImage.on('pointerdown', () => this.onClick())
 
     this.scene.events.on(GAME_EVENTS.LEAVEROOM, () => this.reset())
+    this.scene.events.on(GAME_EVENTS.JOINROOMFAILED, () => this.reset())
   }
 
   onClick(): void {

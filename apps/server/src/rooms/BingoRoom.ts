@@ -54,8 +54,8 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
         client.leave(4011, 'WOLFCRIER')
       }
     },
-    setGameType: (_client: Client, message: string) => {
-      this.state.gameType = message
+    setGameType: (client: Client, gameType: string) => {
+      this.handleGameType(client, gameType)
     },
   }
 
@@ -104,11 +104,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     if (numHumans === this.maxClients) {
       this.lock()
     }
-    if (numHumans > 1 && gameType === this.state.gameType) {
-      client.send('gameMessage', `Game type already set: ${this.state.gameType}`)
-    } else {
-      this.state.gameType = gameType
-    }
+    this.handleGameType(client, gameType)
   }
 
   onLeave(client: Client, code: number) {
@@ -220,6 +216,22 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     c.view?.add(player)
   }
 
+  private handleGameType(client: Client, name: string) {
+    const p = this.findPlayerBySession(client.sessionId)
+    if (this.state.playerId === undefined) {
+      if (p !== null) {
+        this.state.playerId = p.name()
+        this.state.gameType = name
+      }
+    } else {
+      if (p !== null && this.state.playerId === p.name()) {
+        this.state.gameType = name
+      } else {
+        client.send('gameMessage', `Game type already set: ${this.state.gameType}`)
+      }
+    }
+  }
+
   private async handleWinningCard(player: PlayerSchema, id: string) {
     console.log(`K: ${player.name()}, ${id}`)
     if (this.gameLeader!.isCheckingCard()) {
@@ -282,6 +294,7 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
   private resetGame() {
     console.log('II')
     this.ballCallDelay.clear()
+    this.state.playerId = undefined
     this.gameLeader!.reset(true)
     console.log(`ZZZ1: ${this.gameLeader!.gameState}`)
     this.state.gameState = this.gameLeader!.gameState

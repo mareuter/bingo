@@ -10,8 +10,11 @@ export class BingoRoomState extends Schema {
   // Current game state
   @type('string') gameState: string = GAMESTATE.IDLE
 
-  // The current game types
+  // The current game type
   @type('string') gameType: string = 'NONE'
+
+  // The current game type requester
+  @type('string') playerId: string | undefined = undefined
 
   // Map of players, where keys are player session IDs and values are instances of the Player class
   @view() @type({ map: PlayerSchema }) players = new MapSchema<PlayerSchema>()

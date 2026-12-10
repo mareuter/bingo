@@ -11,6 +11,8 @@ class NewCardsButton extends ToggleButton {
     this.scene.events.on(GAME_EVENTS.STARTNEWGAME, () => this.disable())
     this.scene.events.on(GAME_EVENTS.PLAYINGGAME, () => this.disable())
     this.scene.events.on(GAME_EVENTS.ENDGAME, () => this.enable())
+    this.scene.events.on(GAME_EVENTS.JOINROOMFAILED, () => this.disable())
+    this.scene.events.on(GAME_EVENTS.LEAVEROOM, () => this.disable())
   }
 
   onClick(): void {

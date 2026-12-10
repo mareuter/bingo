@@ -133,6 +133,7 @@ class MultiplayerBingo extends Scene {
       this.events.emit(GAME_EVENTS.ENDGAME)
       this.events.emit(GAME_EVENTS.LEAVEROOM)
       this.closeGame()
+      console.log('Exiting room.onLeave')
     })
 
     const callbacks = Callbacks.get(this.room)
@@ -177,8 +178,11 @@ class MultiplayerBingo extends Scene {
       }
     })
 
+    // callbacks.onChange('gameType.name', (g1, g2) => {
+    //   console.log(`X1: ${g1}, ${g2}`)
+    // })
     callbacks.listen('gameType', (currentGameType, _) => {
-      console.log(`X: ${currentGameType}`)
+      console.log(`X2: ${currentGameType}`)
       this.gameType.text = currentGameType
     })
 
@@ -196,6 +200,7 @@ class MultiplayerBingo extends Scene {
   }
 
   async leaveRoom() {
+    console.log('In leaveRoom')
     await this.room.leave(true)
     this.closeGame()
   }
