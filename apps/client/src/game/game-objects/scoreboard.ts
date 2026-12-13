@@ -10,7 +10,7 @@ class Scoreboard {
   constructor(scene: Scene, x: number, y: number) {
     this.scene = scene
     this.scores = new Map<string, number>()
-    this.scoreText = this.scene.add.text(x, y, '', SCORE_PANEL_FONT.toPhaserFontConfig()).setOrigin(0, 0.5)
+    this.scoreText = this.scene.add.text(x, y, '', SCORE_PANEL_FONT.toPhaserFontConfig()).setOrigin(0.5)
   }
 
   private showScores() {

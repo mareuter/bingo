@@ -49,11 +49,11 @@ class MultiplayerBingo extends Scene {
     this.toolbar = new MultiplayerToolbar(this, this.#sceneInfo.centerWidth, 35)
     this.statusPanel = new StatusPanel(this, this.#sceneInfo.centerWidth, 190)
     this.messagePanel = new MessagePanel(this, this.#sceneInfo.centerWidth, 335)
-    this.scoreboard = new Scoreboard(this, 10, 745)
+    this.scoreboard = new Scoreboard(this, this.#sceneInfo.centerWidth, 745)
     this.gameType = this.add
       .text(
-        this.#sceneInfo.fractionalWidth(7 / 8),
-        750,
+        this.#sceneInfo.fractionalWidth(1 / 8),
+        35,
         this.registry.get(REGISTRY_KEYS.GAMETYPE),
         GAME_TYPE_FONT.toPhaserFontConfig(),
       )
