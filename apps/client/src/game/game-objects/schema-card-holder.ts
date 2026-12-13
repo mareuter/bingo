@@ -2,6 +2,7 @@ import { Scene } from 'phaser'
 import CardPanel from './card-panel'
 import BingoCardSchema from '@repo/server/src/rooms/schema/BingoCardSchema'
 import BingoCard from '@repo/core/src/bingo-card'
+import { GAME_EVENTS } from '../common'
 
 class SchemaCardHolder {
   scene: Scene
@@ -44,21 +45,29 @@ class SchemaCardHolder {
   }
 
   private setEvent() {
-    this.scene.events.on('handleWinningCard', this.handleWinningCard, this)
+    this.scene.events.on(GAME_EVENTS.HANDLEWINNINGCARD, this.handleWinningCard, this)
   }
 
   activate() {
+    console.log('HH: Activating card holder.')
     this.setEvent()
+    this.cardPanels.forEach((cardPanel: CardPanel) => {
+      cardPanel.activate()
+    })
   }
 
   deactivate() {
-    this.scene.events.off('handleWinningCard')
+    this.scene.events.off(GAME_EVENTS.HANDLEWINNINGCARD)
+    this.cardPanels.forEach((cardPanel: CardPanel) => {
+      cardPanel.deactivate()
+    })
   }
 
   handleWinningCard(card: BingoCard) {
     const hasId = this.bingoCards.find((u) => u.getSignature() === card.getSignature())
     if (hasId !== undefined) {
-      this.scene.events.emit('haveMpWinningCard', card)
+      console.log('CCC: Sending winning card.')
+      this.scene.events.emit(GAME_EVENTS.HAVEMPWINNINGCARD, card)
     }
   }
 
@@ -69,7 +78,7 @@ class SchemaCardHolder {
   }
 
   destroy() {
-    this.scene.events.off('handleWinningCard')
+    this.scene.events.off(GAME_EVENTS.HANDLEWINNINGCARD)
     this.cardPanels.forEach((cardPanel) => {
       cardPanel.destroy()
     })

@@ -17,8 +17,16 @@ class IWonButton extends GameObjects.Rectangle {
       .text(this.x, this.y, 'Bingo! I Won!', CARD_NUMBER_FONT.toPhaserFontConfig())
       .setOrigin(0.5)
     this.setInteractive()
-    this.on('pointerdown', this.handleClick, this)
+    this.activate()
     this.on('pointerup', this.fixUp, this)
+  }
+
+  activate() {
+    this.on('pointerdown', this.handleClick, this)
+  }
+
+  deactivate() {
+    this.off('pointerdown')
   }
 
   handleClick() {

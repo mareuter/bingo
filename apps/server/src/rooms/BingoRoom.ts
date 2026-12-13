@@ -233,6 +233,9 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
   }
 
   private async handleWinningCard(player: PlayerSchema, id: string) {
+    if (this.gameLeader!.isWaiting()) {
+      return
+    }
     console.log(`K: ${player.name()}, ${id}`)
     if (this.gameLeader!.isCheckingCard()) {
       console.log('Already have possible winning card.')

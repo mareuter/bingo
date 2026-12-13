@@ -102,6 +102,7 @@ class MultiplayerBingo extends Scene {
   }
 
   haveWinningCard(card: BingoCard) {
+    console.log(`CC: Sending winning card`)
     this.room.send('haveWinningCard', card.getSignature())
   }
 
@@ -165,6 +166,7 @@ class MultiplayerBingo extends Scene {
           console.log(`In cards: ${currentCards}`)
           this.cards = currentCards
           this.showCards()
+          this.cardHolder!.deactivate()
         }
       })
     })
@@ -223,7 +225,6 @@ class MultiplayerBingo extends Scene {
   startNewGame(noSignal: boolean = true) {
     console.log(`In startNewGame function: ${noSignal}`)
     this.statusPanel.clear()
-    this.cardHolder!.activate()
     if (noSignal) {
       this.room.send('ready')
     } else {

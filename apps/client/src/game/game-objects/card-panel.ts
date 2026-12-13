@@ -51,14 +51,22 @@ class CardPanel {
   handleWinningCard(id: string) {
     if (id === this.bingoCard.getSignature()) {
       console.log(`Winning card being sent`)
-      this.scene.events.emit('handleWinningCard', this.bingoCard)
+      this.scene.events.emit(GAME_EVENTS.HANDLEWINNINGCARD, this.bingoCard)
     }
+  }
+
+  activate() {
+    this.iWonButton.activate()
   }
 
   clear() {
     this.cardNumbers.forEach((cardNumber) => {
       cardNumber.clear()
     })
+  }
+
+  deactivate() {
+    this.iWonButton.deactivate()
   }
 
   destroy() {
