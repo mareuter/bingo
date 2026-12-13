@@ -141,7 +141,6 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
     const bb = this.gameLeader!.announceBall()
     console.log(`E: ${bb.toString()}`)
     this.state.currentBingoBall = bb.number
-    this.checkCpuCards()
     if (this.gameLeader!.isGameOver()) {
       this.ballCallDelay.clear()
       this.setGameOverBall()
@@ -151,25 +150,37 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
       await sleep(2000)
       this.broadcast('gameMessage', 'Nobody Won!')
       this.resetGame()
+    } else {
+      this.checkCpuCards()
     }
   }
 
-  private checkCpuCards() {
+  private async checkCpuCards() {
+    const cpuPlayers: PlayerSchema[] = []
     for (const player of this.state.players.values()) {
       if (player.isCpu) {
-        let hasWinningCard = false
-        console.log(`C: ${player.sessionId}`)
-        const cards = this.bingoCards.get(player.sessionId)!
-        for (const card of cards) {
-          if (this.gameLeader!.verify(card, this.state.gameType)) {
-            this.handleWinningCard(player, card.getSignature()!)
-            hasWinningCard = true
-            break
-          }
-        }
-        if (hasWinningCard) {
-          break
-        }
+        cpuPlayers.push(player)
+      }
+    }
+    if (cpuPlayers.length) {
+      try {
+        await Promise.all(cpuPlayers.map(this.checkCpuPlayerCards.bind(this)))
+      } catch (err) {
+        console.log(`JJJ3: ${(err as Error).message}`)
+      }
+    }
+  }
+
+  private async checkCpuPlayerCards(player: PlayerSchema) {
+    console.log(`CC: ${player.sessionId}`)
+    const cards = this.bingoCards.get(player.sessionId)!
+    const delay = Math.floor(Math.random() * (700 - 300 + 1)) + 300
+    for (const card of cards) {
+      if (this.gameLeader!.verify(card, this.state.gameType)) {
+        console.log(`${player.name()} has Bingo!, waiting ${delay} ms`)
+        await sleep(delay)
+        this.handleWinningCard(player, card.getSignature()!)
+        break
       }
     }
   }
