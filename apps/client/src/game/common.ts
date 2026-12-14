@@ -13,6 +13,7 @@ export const GAME_KEYS = {
   MAINMENU: 'MainMenu',
   SOLOBINGO: 'SoloBingo',
   CPUBINGO: 'CpuBingo',
+  MULTIPLAYERBINGO: 'MultiplayerBingo',
   GAMEMENU: 'GameMenu',
 }
 
@@ -22,4 +23,23 @@ export const REGISTRY_KEYS = {
   PLAYTONE: 'playTone',
   PLAYERSCORE: 'playerScore',
   CPUSCORE: 'cpuScore',
+}
+
+export type SceneData = {
+  bingoScene: string
+}
+
+export const GAME_EVENTS = {
+  ANNOUNCEBALL: 'announceBall',
+  BINGOIWON: 'bingoIWon!',
+  ENDGAME: 'endGame',
+  HANDLEWINNINGCARD: 'handleWinningCard',
+  HAVEMPWINNINGCARD: 'haveMpWinningCard',
+  HAVEWINNINGCARD: 'haveWinningCard',
+  JOINROOM: 'joinRoom',
+  JOINROOMFAILED: 'joinRoomFailed',
+  LEAVEROOM: 'leaveRoom',
+  NEWCARDS: 'newCards',
+  PLAYINGGAME: 'playingGame',
+  STARTNEWGAME: 'startNewGame',
 }

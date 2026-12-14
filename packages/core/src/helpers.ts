@@ -9,3 +9,21 @@ export function shuffle<T>(array: Array<T>): Array<T> {
   }
   return newArray
 }
+
+export function sortScores(scores: Map<string, number>): Map<string, number> {
+  const firstSort = new Map([...scores.entries()].sort().reverse())
+  const sortedMap = new Map(
+    [...firstSort.entries()].sort((a, b) => {
+      if (a[0].slice(0, -1) === b[0].slice(0, -1)) {
+        if (a[0].at(-1)! > b[0].at(-1)!) {
+          return 1
+        } else {
+          return -1
+        }
+      } else {
+        return 0
+      }
+    }),
+  )
+  return sortedMap
+}

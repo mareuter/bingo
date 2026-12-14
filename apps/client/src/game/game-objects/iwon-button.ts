@@ -1,5 +1,5 @@
 import { GameObjects, Scene } from 'phaser'
-import { NUMBER_PANEL_FILL_COLOR, NUMBER_PANEL_HIGHLIGHT_COLOR } from '../common'
+import { GAME_EVENTS, NUMBER_PANEL_FILL_COLOR, NUMBER_PANEL_HIGHLIGHT_COLOR } from '../common'
 import { CARD_NUMBER_FONT } from '../font-configs'
 
 class IWonButton extends GameObjects.Rectangle {
@@ -17,14 +17,22 @@ class IWonButton extends GameObjects.Rectangle {
       .text(this.x, this.y, 'Bingo! I Won!', CARD_NUMBER_FONT.toPhaserFontConfig())
       .setOrigin(0.5)
     this.setInteractive()
-    this.on('pointerdown', this.handleClick, this)
+    this.activate()
     this.on('pointerup', this.fixUp, this)
+  }
+
+  activate() {
+    this.on('pointerdown', this.handleClick, this)
+  }
+
+  deactivate() {
+    this.off('pointerdown')
   }
 
   handleClick() {
     this.setFillStyle(NUMBER_PANEL_HIGHLIGHT_COLOR)
     console.log('I Won!')
-    this.scene.events.emit('bingoIWon!', this.#id)
+    this.scene.events.emit(GAME_EVENTS.BINGOIWON, this.#id)
   }
 
   fixUp() {

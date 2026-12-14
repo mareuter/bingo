@@ -8,17 +8,25 @@ import { GAMETYPES } from './game-types'
 class GameLeader {
   #announcedBalls: BingoBall[] = []
   #bagOfBalls: BagOfBalls
-  #gameState: GameState
+  #gameState?: GameState
 
-  constructor(bagOfBalls: BagOfBalls) {
+  constructor(bagOfBalls: BagOfBalls, idleStart: boolean = false) {
     this.resetAnnouncedBalls()
     this.#bagOfBalls = bagOfBalls
-    this.#gameState = GAMESTATE.WAITING
+    this._setInitialGameState(idleStart)
   }
 
   private _findBall(ball: BingoBall): boolean {
     const r = this.#announcedBalls.find((u) => ball.equals(u))
     return r !== undefined
+  }
+
+  private _setInitialGameState(idleStart: boolean) {
+    if (idleStart) {
+      this.#gameState = GAMESTATE.IDLE
+    } else {
+      this.#gameState = GAMESTATE.WAITING
+    }
   }
 
   announceBall(): BingoBall {
@@ -40,15 +48,35 @@ class GameLeader {
     return this.#bagOfBalls.length
   }
 
-  isGameOver() {
+  checkingCard() {
+    this.#gameState = GAMESTATE.CHECKINGCARD
+  }
+
+  gameOver() {
+    this.#gameState = GAMESTATE.GAMEOVER
+  }
+
+  get gameState(): GameState {
+    return this.#gameState!
+  }
+
+  isCheckingCard(): boolean {
+    return this.#gameState === GAMESTATE.CHECKINGCARD
+  }
+
+  isIdle(): boolean {
+    return this.#gameState === GAMESTATE.IDLE
+  }
+
+  isGameOver(): boolean {
     return this.#gameState === GAMESTATE.GAMEOVER
   }
 
-  isPlaying() {
+  isPlaying(): boolean {
     return this.#gameState === GAMESTATE.PLAYING
   }
 
-  isWaiting() {
+  isWaiting(): boolean {
     return this.#gameState === GAMESTATE.WAITING
   }
 
@@ -56,14 +84,18 @@ class GameLeader {
     return this.#announcedBalls.length - 1
   }
 
-  reset() {
-    this.#gameState = GAMESTATE.WAITING
+  reset(idleStart: boolean = false) {
+    this._setInitialGameState(idleStart)
     this.resetAnnouncedBalls()
     this.#bagOfBalls.refillBag()
   }
 
   resetAnnouncedBalls() {
     this.#announcedBalls = [new BingoBall(BingoBall.FREE_SPACE)]
+  }
+
+  resumeGame() {
+    this.#gameState = GAMESTATE.PLAYING
   }
 
   signCard(card: BingoCard): void {
@@ -208,6 +240,10 @@ class GameLeader {
       }
     }
     return diagMatches === BingoCard.SIZE && otherDiagMatches === BingoCard.SIZE
+  }
+
+  waiting() {
+    this.#gameState = GAMESTATE.WAITING
   }
 }
 
