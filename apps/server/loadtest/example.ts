@@ -1,4 +1,4 @@
-import { Client, Room, CloseCode } from '@colyseus/sdk'
+import { Client, Room } from '@colyseus/sdk'
 import { cli, Options } from '@colyseus/loadtest'
 
 export async function main(options: Options) {
@@ -9,16 +9,16 @@ export async function main(options: Options) {
 
   console.log('joined successfully!')
 
-  room.onMessage('message-type', (payload: any) => {
-    // logic
+  room.onMessage('message-type', (payload) => {
+    console.log(`${payload}`)
   })
 
-  room.onStateChange((state: any) => {
+  room.onStateChange((state) => {
     console.log('state change:', state)
   })
 
   room.onLeave((code: number) => {
-    console.log('left')
+    console.log(`left with ${code}`)
   })
 }
 
