@@ -1,5 +1,6 @@
-import { Room, Client, Delayed } from 'colyseus'
+import { Room, Client, Delayed, validate } from 'colyseus'
 import { StateView } from '@colyseus/schema'
+import { z } from 'zod'
 import { BingoRoomState } from './schema/BingoRoomState'
 import PlayerSchema from './schema/PlayerSchema'
 import type { CreateOptions, GameOptions } from './RoomOptions'
@@ -40,10 +41,10 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
         client.send('gameMessage', `Game starting in ${remaining} seconds!`)
       }
     },
-    getCards: (client: Client, message: number) => {
+    getCards: validate(z.number().gt(0).lte(3), (client: Client, message: number) => {
       this.getCards(client, message)
-    },
-    haveWinningCard: (client: Client, message: string) => {
+    }),
+    haveWinningCard: validate(z.uuid(), (client: Client, message: string) => {
       const player = this.findPlayerBySession(client.sessionId)
       if (player === null) {
         return
@@ -53,10 +54,10 @@ export class BingoRoom extends Room<{ state: BingoRoomState }> {
         client.send('gameMessage', 'You have been kicked out for crying Wolf too many times!')
         client.leave(4011, 'WOLFCRIER')
       }
-    },
-    setGameType: (client: Client, gameType: string) => {
+    }),
+    setGameType: validate(z.enum(GAMETYPES), (client: Client, gameType: string) => {
       this.handleGameType(client, gameType)
-    },
+    }),
   }
 
   onCreate({ startGameTimeout = 10, ballCallInterval = 3, bagOfBalls = undefined }: CreateOptions) {
