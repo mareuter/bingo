@@ -5,3 +5,5 @@ allowBuilds:
   esbuild: false
   msgpackr-extract: false
 blockExoticSubdeps: false
+overrides:
+  "zod": "4.6.5"
