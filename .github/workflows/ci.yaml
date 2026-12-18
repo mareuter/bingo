@@ -8,4 +8,4 @@ on:
 
 jobs:
   ci:
-    uses: mareuter/shared-workflows/.github/workflows/ci-pnpm-turborepo.yaml@main
+    uses: mareuter/shared-workflows/.github/workflows/ci-pnpm-turborepo.yaml@000c2e87f2db458d85ac65dd58451af4989c19dd # main
