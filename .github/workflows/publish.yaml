@@ -10,4 +10,4 @@ jobs:
   publish:
     permissions:
       contents: write
-    uses: mareuter/shared-workflows/.github/workflows/publish-tauri.yaml@main
+    uses: mareuter/shared-workflows/.github/workflows/publish-tauri.yaml@000c2e87f2db458d85ac65dd58451af4989c19dd # main
