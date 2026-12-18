@@ -23,12 +23,12 @@
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@types/node": "^22",
-    "@vitest/coverage-istanbul": "^4.1.11",
-    "@vitest/ui": "4.1.11",
-    "glob": "^13.0.0",
-    "jsdom": "^27.4.0",
-    "nyc": "^17.1.0",
-    "typescript": "^5.9.3"
+    "@types/node": "catalog:",
+    "@vitest/coverage-istanbul": "catalog:",
+    "@vitest/ui": "catalog:",
+    "glob": "catalog:",
+    "jsdom": "catalog:",
+    "nyc": "catalog:",
+    "typescript": "catalog:"
   }
 }

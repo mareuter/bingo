@@ -16,16 +16,16 @@
     "@repo/server": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@repo/vitest-config": "workspace:*",
-    "@tauri-apps/cli": "^2.10.0",
-    "@types/node": "^22.19.3",
-    "eslint": "^10.6.0",
-    "typescript": "^6.0.2",
-    "vite": "^7.3.1"
+    "@tauri-apps/cli": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   },
   "dependencies": {
-    "@colyseus/sdk": "~0.18.9",
+    "@colyseus/sdk": "catalog:",
     "@repo/core": "workspace:*",
-    "phaser": "^4.1.0"
+    "phaser": "catalog:"
   },
   "lint-staged": {
     "**/*.{ts,tsx,js,jsx}": [

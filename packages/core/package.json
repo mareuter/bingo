@@ -15,11 +15,11 @@
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@repo/vitest-config": "workspace:*",
-    "@types/node": "^22.19.3",
-    "@vitest/coverage-istanbul": "^4.0.16",
-    "eslint": "^9.39.2",
-    "typescript": "latest",
-    "vitest": "^4.0.16"
+    "@types/node": "catalog:",
+    "@vitest/coverage-istanbul": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "lint-staged": {
     "**/*.{ts,tsx,js,jsx}": [
