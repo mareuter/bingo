@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", ":rebaseStalePrs"],
+  "packageRules": [
+    {
+      "description": "Automerge patch updates",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
+      "description": "Wait on major versions a bit",
+      "matchUpdateTypes": ["major"],
+      "minimumReleaseAge": "21 days",
+      "automerge": false
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    }
+  ],
+  "timezone": "America/Phoenix",
+  "schedule": ["* * * * 3"]
+}
