@@ -18,7 +18,7 @@
     "view-report": "open coverage/report/index.html"
   },
   "dependencies": {
-    "vitest": "^4.1.11"
+    "vitest": "^5.0.0"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
