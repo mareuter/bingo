@@ -23,6 +23,7 @@
     "@repo/vitest-config": "workspace:*",
     "@types/express": "catalog:",
     "@types/mocha": "catalog:",
+    "@typescript/native": "catalog:",
     "eslint": "catalog:",
     "mocha": "catalog:",
     "rimraf": "catalog:",

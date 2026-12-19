@@ -27,10 +27,10 @@ export default defineConfig({
           groups: [
             {
               name: 'phaser',
-              test: /node_modules\/phaser/
-            }
-          ]
-        }
+              test: /node_modules\/phaser/,
+            },
+          ],
+        },
       },
     },
   },
