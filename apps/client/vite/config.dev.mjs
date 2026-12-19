@@ -5,9 +5,14 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          phaser: ['phaser'],
-        },
+        codeSplitting: {
+          groups: [
+                        {
+              name: 'phaser',
+              test: /node_modules\/phaser/
+            }
+          ]
+        }
       },
     },
   },
