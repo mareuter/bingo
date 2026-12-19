@@ -168,7 +168,7 @@ class CpuBingo extends Scene {
       await this.messagePanel.setAndClear(`${player.name} cried Wolf!!`)
       player.wolfCries++
       if (MAX_WOLF_CRIES === player.wolfCries) {
-        let winner = undefined
+        let winner
         if (player.name === 'CPU') {
           winner = this.player.name
           this.registry.inc(REGISTRY_KEYS.PLAYERSCORE)
