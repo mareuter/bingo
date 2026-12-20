@@ -1,5 +1,18 @@
 import { defineConfig } from 'vite'
 
+const colyseusSdkDebug = () => {
+  return {
+    name: 'colyseus-sdk-debug',
+    transform(code, id) {
+      if (!id.endsWith('colyseus.ts')) return null
+      return {
+        code: `import '@colyseus/sdk/debug'\n${code}`,
+        map: null,
+      }
+    },
+  }
+}
+
 export default defineConfig({
   base: './',
   build: {
@@ -19,4 +32,5 @@ export default defineConfig({
   server: {
     port: 8080,
   },
+  plugins: [colyseusSdkDebug()],
 })
