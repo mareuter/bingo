@@ -1,5 +1,4 @@
-import Phaser from 'phaser'
-import { AUTO, Types } from 'phaser'
+import Phaser, { AUTO, Scale, Types } from 'phaser'
 
 import BootLoader from './scenes/bootloader'
 import SoloBingo from './scenes/solo-bingo'
@@ -11,10 +10,14 @@ import MultiplayerBingo from './scenes/multiplayer-bingo'
 
 const config: Types.Core.GameConfig = {
   type: AUTO,
-  width: 1024,
-  height: 768,
   backgroundColor: '#222288',
-  parent: 'game-container',
+  scale: {
+    parent: 'game-container',
+    mode: Scale.FIT,
+    autoCenter: Scale.CENTER_BOTH,
+    width: 1024,
+    height: 768,
+  },
   pixelArt: true,
   dom: {
     createContainer: true,
