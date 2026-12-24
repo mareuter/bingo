@@ -172,14 +172,14 @@ class GameLeader {
   verify_crazy8(card: BingoCard): boolean {
     let matches = 0
     for (let i = 0; i < BingoCard.SIZE; i++) {
-      if (i % 2 === 0) {
+      if (i === 0 || i === BingoCard.SIZE - 1) {
         for (let j = 0; j < BingoCard.SIZE; j++) {
           if (this._findBall(card.boardValues[i]![j]!)) {
             matches++
           }
         }
       } else {
-        ;[0, BingoCard.SIZE - 1].forEach((index) => {
+        ;[0, 2, BingoCard.SIZE - 1].forEach((index) => {
           if (this._findBall(card.boardValues[i]![index]!)) {
             matches++
           }
@@ -209,18 +209,16 @@ class GameLeader {
   verify_happyH(card: BingoCard): boolean {
     let matches = 0
     for (let i = 0; i < BingoCard.SIZE; i++) {
-      if (i === 2) {
+      if (i === 0 || i === BingoCard.SIZE - 1) {
         for (let j = 0; j < BingoCard.SIZE; j++) {
           if (this._findBall(card.boardValues[i]![j]!)) {
             matches++
           }
         }
       } else {
-        ;[0, BingoCard.SIZE - 1].forEach((index) => {
-          if (this._findBall(card.boardValues[i]![index]!)) {
-            matches++
-          }
-        })
+        if (this._findBall(card.boardValues[i]![2]!)) {
+          matches++
+        }
       }
     }
     return matches === NUM_HAPPYH_MATCHES
