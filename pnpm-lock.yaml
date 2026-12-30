@@ -245,7 +245,7 @@ catalogs:
       version: 15.0.10
     globals:
       specifier: ^17.0.0
-      version: 17.15.0
+      version: 17.15.1
     husky:
       specifier: ^9.1.7
       version: 9.1.7
@@ -483,7 +483,7 @@ importers:
         version: 2.11.17(eslint@10.17.0(supports-color@8.1.1))(turbo@2.11.17)
       globals:
         specifier: 'catalog:'
-        version: 17.15.0
+        version: 17.15.1
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
@@ -2132,8 +2132,8 @@ packages:
     resolution: {integrity: sha512-hl78sqljbrc9wePN2ymY7j+5MHz9cke4ts6N8mz319Iviiky46bDXhtP1mInQgxegnnF87aINzYCv+JKpPxA2Q==}
     engines: {node: 20 || >=22}
 
-  globals@17.15.0:
-    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
+  globals@17.15.1:
+    resolution: {integrity: sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ==}
     engines: {node: '>=18'}
 
   gopd@1.2.0:
@@ -4848,7 +4848,7 @@ snapshots:
       minimatch: 11.0.22
       path-scurry: 4.1.5
 
-  globals@17.15.0: {}
+  globals@17.15.1: {}
 
   gopd@1.2.0: {}
 
