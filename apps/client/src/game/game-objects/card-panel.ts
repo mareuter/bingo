@@ -42,7 +42,7 @@ class CardPanel {
         this.cardNumbers.push(new NumberButton(this.scene, xp, yp, value))
       }
     }
-    const yp = 6 * NumberPanel.side + this.y
+    const yp = 6 * NumberPanel.side + this.y + 5
     const width = COLUMNS.length * NumberPanel.side
     this.iWonButton = new IWonButton(this.scene, this.x, yp, width, NumberPanel.side, this.bingoCard.getSignature()!)
     this.scene.events.on(GAME_EVENTS.BINGOIWON, this.handleWinningCard, this)
